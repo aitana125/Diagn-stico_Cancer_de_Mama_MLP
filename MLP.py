@@ -1,7 +1,9 @@
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from sklearn.metrics import confusion_matrix
+# uso único para cálculo de métricas de evaluación
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import confusion_matrix, accuracy_score, recall_score, precision_score, f1_score
 
 # Funciones Auxiliares
 
@@ -141,3 +143,16 @@ plt.yticks([0, 1], ['Benigno', 'Maligno'])
 plt.show()
 
 # 9. Modelo de Regresión Logística para comparar resultados
+
+lr = LogisticRegression(max_iter=200)
+lr.fit(X_train, Y_train.ravel())
+
+lr_pred = lr.predict(X_test)
+
+# Métricas
+acc_lr = accuracy_score(Y_test, lr_pred)*100
+rec_lr = recall_score(Y_test, lr_pred)*100
+pre_lr = precision_score(Y_test, lr_pred)*100
+f1_lr  = f1_score(Y_test, lr_pred)*100
+
+print(f"\nRegresión Logística \n\nAccuracy: {acc_lr:.4f}% | Recall: {rec_lr:.4f}% | Precision: {pre_lr:.4f}% | F1: {f1_lr:.4f}%")
