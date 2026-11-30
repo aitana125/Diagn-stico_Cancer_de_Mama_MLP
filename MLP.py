@@ -1,6 +1,7 @@
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from sklearn.metrics import confusion_matrix
 
 # Funciones Auxiliares
 
@@ -117,3 +118,26 @@ plt.title('Progresión del error')
 
 plt.grid(True)
 plt.show()
+
+# 8. Crear una Matriz de Confusión
+
+cm = confusion_matrix(Y_test, pred)
+
+plt.figure(figsize=(5, 4))
+plt.imshow(cm, cmap='Reds') # dibuja la matriz cm como una imagen
+plt.colorbar()
+
+for i in range(2):
+    for j in range(2):
+        plt.text(j, i, cm[i, j], ha='center', va='center', fontsize=16)
+
+plt.title('Matriz de Confusión - MLP')
+plt.xlabel('Predicción del Modelo')
+plt.ylabel('Diagnóstico del Dataset')
+
+plt.xticks([0, 1], ['Benigno', 'Maligno'])
+plt.yticks([0, 1], ['Benigno', 'Maligno'])
+
+plt.show()
+
+# 9. Modelo de Regresión Logística para comparar resultados
