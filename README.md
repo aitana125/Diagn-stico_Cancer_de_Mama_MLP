@@ -6,7 +6,7 @@ Se implementó manualmente con NumPy y Pandas. La arquitectura del modelo es de 
 
 # Dependencias:
 
-NumPy versión 2.4.6
-Pandas version 2.3.3
-Matplotlib versión 3.10.7
-Scikit-learn versión 1.8.0
+- NumPy versión 2.4.6
+- Pandas version 2.3.3
+- Matplotlib versión 3.10.7
+- Scikit-learn versión 1.8.0
